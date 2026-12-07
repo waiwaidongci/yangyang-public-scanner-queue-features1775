@@ -1,0 +1,25 @@
+[
+  {
+    "scope": "second-floor",
+    "key": "desk-a",
+    "generation": 1,
+    "schema": 1,
+    "seen": 90,
+    "sequence": 1,
+    "waiting": 2,
+    "available": true
+  },
+  {
+    "scope": "second-floor",
+    "key": "desk-b",
+    "generation": 1,
+    "schema": 2,
+    "seen": 90,
+    "sequence": 1,
+    "line_depth": 0,
+    "seconds_left": 40,
+    "jammed": false,
+    "room_closed": false,
+    "batch_pages": 3
+  }
+]

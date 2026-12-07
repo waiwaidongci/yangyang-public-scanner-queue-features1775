@@ -1,0 +1,33 @@
+{
+  "options": [
+    {
+      "key": "desk-a",
+      "formats": [
+        "a4",
+        "a3"
+      ],
+      "catalog_wait": 320,
+      "step_free": true,
+      "per_page": 9,
+      "turnover": 25,
+      "staffed": true
+    },
+    {
+      "key": "desk-b",
+      "formats": [
+        "a4",
+        "book-cradle"
+      ],
+      "catalog_wait": 520,
+      "step_free": true,
+      "per_page": 7,
+      "turnover": 15,
+      "staffed": true
+    }
+  ],
+  "baseline": "desk-a",
+  "ttl": 60,
+  "weight": 100,
+  "minimum": 1,
+  "ceiling": 40
+}

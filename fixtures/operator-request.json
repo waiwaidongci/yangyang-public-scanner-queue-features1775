@@ -1,0 +1,9 @@
+{
+  "scope": "second-floor",
+  "at": 100,
+  "request": "public-example",
+  "format": "a4",
+  "pages": 12,
+  "budget": 900,
+  "step_free": true
+}

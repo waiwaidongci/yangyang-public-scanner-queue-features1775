@@ -1,0 +1,135 @@
+@base = http://127.0.0.1:19716
+
+GET {{base}}/health
+
+###
+
+GET {{base}}/v1/actions
+
+###
+
+# 1. Expected HTTP 200
+POST {{base}}/v1/actions/stage-scanner-profile
+Content-Type: application/json
+
+{
+  "options": [
+    {
+      "key": "desk-a",
+      "formats": [
+        "a4",
+        "a3"
+      ],
+      "catalog_wait": 320,
+      "step_free": true,
+      "per_page": 9,
+      "turnover": 25,
+      "staffed": true
+    },
+    {
+      "key": "desk-b",
+      "formats": [
+        "a4",
+        "book-cradle"
+      ],
+      "catalog_wait": 520,
+      "step_free": true,
+      "per_page": 7,
+      "turnover": 15,
+      "staffed": true
+    }
+  ],
+  "baseline": "desk-a",
+  "ttl": 60,
+  "weight": 100,
+  "minimum": 1,
+  "ceiling": 40
+}
+
+###
+
+# 2. Expected HTTP 200
+POST {{base}}/v1/actions/publish-scanner-profile
+Content-Type: application/json
+
+{
+  "version": 1,
+  "expected_epoch": 0
+}
+
+###
+
+# 3. Expected HTTP 200
+POST {{base}}/v1/actions/register-scanner-generation
+Content-Type: application/json
+
+{
+  "scope": "second-floor",
+  "key": "desk-a",
+  "generation": 1
+}
+
+###
+
+# 4. Expected HTTP 200
+POST {{base}}/v1/actions/ingest-queue-observation
+Content-Type: application/json
+
+{
+  "scope": "second-floor",
+  "key": "desk-a",
+  "generation": 1,
+  "schema": 1,
+  "seen": 90,
+  "sequence": 1,
+  "waiting": 2,
+  "available": true
+}
+
+###
+
+# 5. Expected HTTP 200
+POST {{base}}/v1/actions/register-scanner-generation
+Content-Type: application/json
+
+{
+  "scope": "second-floor",
+  "key": "desk-b",
+  "generation": 1
+}
+
+###
+
+# 6. Expected HTTP 200
+POST {{base}}/v1/actions/ingest-queue-observation
+Content-Type: application/json
+
+{
+  "scope": "second-floor",
+  "key": "desk-b",
+  "generation": 1,
+  "schema": 2,
+  "seen": 90,
+  "sequence": 1,
+  "line_depth": 0,
+  "seconds_left": 40,
+  "jammed": false,
+  "room_closed": false,
+  "batch_pages": 3
+}
+
+###
+
+# 7. Expected HTTP 200
+POST {{base}}/v1/actions/find-scanner
+Content-Type: application/json
+
+{
+  "scope": "second-floor",
+  "at": 100,
+  "request": "public-example",
+  "format": "a4",
+  "pages": 12,
+  "budget": 900,
+  "step_free": true
+}

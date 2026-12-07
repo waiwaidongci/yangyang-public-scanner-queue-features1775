@@ -1,0 +1,219 @@
+[
+  {
+    "action": "stage-scanner-profile",
+    "data": {
+      "options": [
+        {
+          "key": "desk-a",
+          "formats": [
+            "a4",
+            "a3"
+          ],
+          "catalog_wait": 320,
+          "step_free": true,
+          "per_page": 9,
+          "turnover": 25,
+          "staffed": true
+        },
+        {
+          "key": "desk-b",
+          "formats": [
+            "a4",
+            "book-cradle"
+          ],
+          "catalog_wait": 520,
+          "step_free": true,
+          "per_page": 7,
+          "turnover": 15,
+          "staffed": true
+        }
+      ],
+      "baseline": "desk-a",
+      "ttl": 60,
+      "weight": 100,
+      "minimum": 1,
+      "ceiling": 40
+    },
+    "expect": {
+      "version": 1
+    }
+  },
+  {
+    "action": "publish-scanner-profile",
+    "data": {
+      "version": 1,
+      "expected_epoch": 0
+    },
+    "expect": {
+      "version": 1,
+      "epoch": 1
+    }
+  },
+  {
+    "action": "register-scanner-generation",
+    "data": {
+      "scope": "second-floor",
+      "key": "desk-a",
+      "generation": 1
+    },
+    "expect": {
+      "generation": 1,
+      "enabled": true
+    }
+  },
+  {
+    "action": "ingest-queue-observation",
+    "data": {
+      "scope": "second-floor",
+      "key": "desk-a",
+      "generation": 1,
+      "schema": 1,
+      "seen": 90,
+      "sequence": 1,
+      "waiting": 2,
+      "available": true
+    },
+    "expect": {
+      "generation": 1,
+      "sequence": 1
+    }
+  },
+  {
+    "action": "register-scanner-generation",
+    "data": {
+      "scope": "second-floor",
+      "key": "desk-b",
+      "generation": 1
+    },
+    "expect": {
+      "generation": 1,
+      "enabled": true
+    }
+  },
+  {
+    "action": "ingest-queue-observation",
+    "data": {
+      "scope": "second-floor",
+      "key": "desk-b",
+      "generation": 1,
+      "schema": 2,
+      "seen": 90,
+      "sequence": 1,
+      "line_depth": 0,
+      "seconds_left": 40,
+      "jammed": false,
+      "room_closed": false,
+      "batch_pages": 3
+    },
+    "expect": {
+      "generation": 1,
+      "sequence": 1
+    }
+  },
+  {
+    "action": "find-scanner",
+    "data": {
+      "scope": "second-floor",
+      "at": 100,
+      "request": "public-example",
+      "format": "a4",
+      "pages": 12,
+      "budget": 900,
+      "step_free": true
+    },
+    "expect": {
+      "epoch": 1,
+      "chosen": "desk-b"
+    }
+  },
+  {
+    "action": "ingest-queue-observation",
+    "data": {
+      "scope": "second-floor",
+      "key": "desk-b",
+      "generation": 2,
+      "schema": 2,
+      "seen": 90,
+      "sequence": 1,
+      "line_depth": 0,
+      "seconds_left": 40,
+      "jammed": false,
+      "room_closed": false,
+      "batch_pages": 3
+    },
+    "error": 409
+  },
+  {
+    "action": "record-scan-outcome",
+    "data": {
+      "decision": "public-example",
+      "event": "outcome-1",
+      "outcome": "turned_away",
+      "occurred": 101,
+      "at": 105
+    },
+    "expect": {
+      "key": "desk-b",
+      "version": 1,
+      "outcome": "turned_away"
+    }
+  },
+  {
+    "action": "review-attribution",
+    "data": {
+      "decision": "public-example"
+    }
+  },
+  {
+    "action": "register-scanner-generation",
+    "data": {
+      "scope": "second-floor",
+      "key": "desk-b",
+      "generation": 2,
+      "enabled": false
+    },
+    "expect": {
+      "enabled": false
+    }
+  },
+  {
+    "action": "ingest-queue-observation",
+    "data": {
+      "scope": "second-floor",
+      "key": "desk-b",
+      "generation": 1,
+      "schema": 2,
+      "seen": 90,
+      "sequence": 1,
+      "line_depth": 0,
+      "seconds_left": 40,
+      "jammed": false,
+      "room_closed": false,
+      "batch_pages": 3
+    },
+    "error": 409
+  },
+  {
+    "action": "find-scanner",
+    "data": {
+      "scope": "second-floor",
+      "at": 110,
+      "request": "degraded-example",
+      "format": "a4",
+      "pages": 12,
+      "budget": 900,
+      "step_free": true
+    },
+    "expect": {
+      "chosen": "desk-a"
+    }
+  },
+  {
+    "action": "review-cohorts",
+    "data": {
+      "scope": "second-floor",
+      "from": 0,
+      "at": 120
+    }
+  }
+]
